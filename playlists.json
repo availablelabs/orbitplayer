@@ -588,5 +588,12 @@
     "source": "podcast",
     "folders": ["meditation"],
     "placeholder": "Search meditation..."
+  },
+  "karaoke": {
+    "name": "Karaoke",
+    "source": "karaoke",
+    "folders": ["karaoke"],
+    "placeholder": "Search karaoke...",
+    "page": "karaoke.html"
   }
 }
