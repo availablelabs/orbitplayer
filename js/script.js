@@ -8,18 +8,19 @@
  *                                           → biblioteca inteira (start.html)
  *
  *   data-playlist   id da playlist em playlists.json
- *   data-source     "music" (music_map.txt) ou "podcast" (podcast_map.txt), quando não há playlist
+ *   data-source     "music" (music_map.txt), "podcast" (podcast_map.txt) ou "karaoke" (karaoke_map.txt),
+ *                   quando não há playlist
  *   data-mode       "list" (padrão: lista sempre visível) ou "search" (lista só aparece ao pesquisar)
  *   data-autostart  "false" para não tocar sozinho; outra página chama OrbitPlayer.start()
  *
- * Os áudios SEMPRE vêm do music_map / podcast_map: as playlists só apontam
+ * Os áudios SEMPRE vêm dos maps (music, podcast, karaoke): as playlists só apontam
  * para eles (por pasta, artista ou caminho do arquivo).
  */
 (function () {
     "use strict";
 
     // ================= CONFIG =================
-    var MAPS = { music: "music_map.txt", podcast: "podcast_map.txt" };
+    var MAPS = { music: "music_map.txt", podcast: "podcast_map.txt", karaoke: "karaoke_map.txt" };
     var PLAYLISTS_FILE = "playlists.json";
     var PREV_RESTART_SECONDS = 3;   // "Prev" depois de 3s reinicia a faixa atual
     var MAX_CONSECUTIVE_ERRORS = 5; // evita loop infinito se vários arquivos estiverem quebrados
@@ -507,7 +508,9 @@
                 cfg.playlistName = def.name;
                 if (searchInput && def.placeholder) searchInput.placeholder = def.placeholder;
             }
-            return fetchJSON(MAPS[source] || MAPS.music).then(function (map) {
+            // "map" em playlists.json permite apontar para outro arquivo sem mexer neste script
+            var mapFile = (def && def.map) || MAPS[source] || MAPS.music;
+            return fetchJSON(mapFile).then(function (map) {
                 return buildTracks(map, def);
             });
         }).then(function (list) {
