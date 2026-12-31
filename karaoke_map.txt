@@ -1,3 +1,5 @@
 [
-{"title": "lulu santos - sereia", "url": "music/karaoke/lulu santos - sereia.mp3"}
+{"title": "lulu santos - sereia", "url": "music/karaoke/lulu santos - sereia.mp3"},
+{"title": "aonde quer que eu va - os paralamas do sucesso", "url": "music/karaoke/aonde quer que eu va - os paralamas do sucesso.mp3"},
+{"title": "vinicius de moraes - onde anda voce", "url": "music/karaoke/vinicius de moraes - onde anda voce.mp3"}
 ]
