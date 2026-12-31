@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Player | Karaoke</title>
+    <link rel="icon" href="img/orbit_ico_blue.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!-- As faixas desta página vêm de playlists.json + karaoke_map.txt (karaoke não aparece na start.html). Não liste músicas aqui. -->
+<body data-playlist="karaoke">
+
+    <header>
+        <p><a href="start.html"><img src="img/orbit_white.png" width="140" height="50" title="Orbit Player" alt="Orbit Player"></a></p>
+        <p>
+            <a href="explore.html">Explore</a> •
+            <a href="news.html">Updates</a>
+        </p>
+    </header>
+
+    <main>
+        <p class="center">
+            <input type="text" id="search" placeholder="Search karaoke..." autocomplete="off">
+        </p>
+        <p id="status" class="center" role="status"></p>
+        <ul id="results"></ul>
+    </main>
+
+    <footer>
+        <div class="control-box">
+            <button id="repeatButton" aria-pressed="false">Repeat Off</button>
+            <button onclick="prevSong()">Prev</button>
+            <button onclick="skipSong()">Skip</button>
+        </div>
+        <p id="tituloMusica"></p>
+        <audio id="audioPlayer" controls preload="auto" playsinline webkit-playsinline></audio>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
