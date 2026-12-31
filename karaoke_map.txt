@@ -1,3 +1,3 @@
 [
-{"title": "teste", "url": "music/karaoke/teste.mp3"}
+{"title": "lulu santos - sereia", "url": "music/karaoke/lulu santos - sereia.mp3"}
 ]
